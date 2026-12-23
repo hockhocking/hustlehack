@@ -1,8 +1,17 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "pnpm install --config.strictDepBuilds=false",
   "buildCommand": "pnpm --filter @hustlehack/shared build && pnpm --filter @hustlehack/web build",
   "outputDirectory": "apps/web/dist",
   "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://hustlehack-api.onrender.com/api/:path*"
+    },
+    {
+      "source": "/health",
+      "destination": "https://hustlehack-api.onrender.com/health"
+    },
     {
       "source": "/((?!api/|health).*)",
       "destination": "/index.html"
