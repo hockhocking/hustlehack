@@ -1,0 +1,22 @@
+{
+  "name": "hustlehack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HustleHack — Productivity, habit, and focus sprint tracker for students and early-career builders in the juicedUP / ejesse.com ecosystem",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @hustlehack/api --filter @hustlehack/web dev",
+    "dev:api": "pnpm --filter @hustlehack/api dev",
+    "dev:web": "pnpm --filter @hustlehack/web dev",
+    "build": "pnpm --filter @hustlehack/shared build && pnpm --filter @hustlehack/api build && pnpm --filter @hustlehack/web build",
+    "test": "pnpm --filter @hustlehack/shared test && pnpm --filter @hustlehack/api test",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  }
+}

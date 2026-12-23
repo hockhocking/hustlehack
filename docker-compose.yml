@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: hustlehack-postgres
+    environment:
+      POSTGRES_USER: hustlehack
+      POSTGRES_PASSWORD: hustlehack_dev_password
+      POSTGRES_DB: hustlehack
+    ports:
+      - "5432:5432"
+    volumes:
+      - hustlehack_pgdata:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hustlehack -d hustlehack"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  hustlehack_pgdata:

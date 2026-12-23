@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: hustlehack-api
+    runtime: node
+    plan: free
+    buildCommand: corepack enable && pnpm install --frozen-lockfile=false && pnpm --filter @hustlehack/shared build && pnpm --filter @hustlehack/api build
+    startCommand: pnpm --filter @hustlehack/api start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CORS_ORIGIN
+        value: https://hustlehack.ejesse.com
+      - key: DATABASE_URL
+        sync: false

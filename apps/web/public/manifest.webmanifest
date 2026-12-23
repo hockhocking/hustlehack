@@ -1,0 +1,10 @@
+{
+  "name": "HustleHack — Side-Hustle Habit & Focus Tracker",
+  "short_name": "HustleHack",
+  "description": "Turn fragmented evening and weekend hours into consistent shipping streaks.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F5F0",
+  "theme_color": "#0F766E",
+  "orientation": "portrait-primary"
+}
