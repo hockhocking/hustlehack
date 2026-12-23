@@ -3,7 +3,7 @@ services:
     name: hustlehack-api
     runtime: node
     plan: free
-    buildCommand: corepack enable && pnpm install --frozen-lockfile=false && pnpm --filter @hustlehack/shared build && pnpm --filter @hustlehack/api build
+    buildCommand: pnpm install --config.strictDepBuilds=false && pnpm --filter @hustlehack/shared build && pnpm --filter @hustlehack/api build
     startCommand: pnpm --filter @hustlehack/api start
     healthCheckPath: /health
     envVars:
